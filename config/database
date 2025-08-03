@@ -1,0 +1,9 @@
+const mongoosedb=require("mongoose");
+
+let connectDB= async ()=>{
+    await mongoosedb.connect(process.env.Mongo_Url)
+    .then(()=>console.log("Mongodb connected"))
+    .catch(()=>console.log("Failed to connect Mongo db"));
+}
+
+module.exports=connectDB;
